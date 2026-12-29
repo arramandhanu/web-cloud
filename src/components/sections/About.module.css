@@ -2,7 +2,7 @@
 .container { width:100%;max-width:1320px;margin:auto;padding:0 32px; }
 .header { margin-bottom:clamp(18px,3vh,32px); }
 .label { color:#f18b8b;font:600 .76rem var(--font-mono);text-transform:uppercase;letter-spacing:.12em;display:block;margin-bottom:8px; }
-.header h2 { font-size:clamp(1.9rem,3.4vw,3.2rem);line-height:1.12;letter-spacing:-.04em;margin-bottom:10px; }
+.header h2 { font-size:clamp(1.9rem,3.4vw,3.2rem);line-height:1.12;letter-spacing:-.02em;margin-bottom:10px; }
 .header p { color:var(--text-muted);font-size:clamp(.9rem,1.2vw,1.04rem);max-width:880px;line-height:1.6; }
 .layout { display:grid;grid-template-columns:.9fr 1.2fr;gap:24px;align-items:stretch; }
 .profile { min-width:0;background:var(--surface);border:1px solid #37373b;border-radius:14px;overflow:hidden;display:flex;flex-direction:column; }

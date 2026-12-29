@@ -3,7 +3,7 @@
 .content,.visual { min-width:0; }
 .badge { display:inline-flex; align-items:center; gap:9px; border:1px solid #4a2525; background:#251315; border-radius:30px; padding:7px 13px; font-size:.82rem; margin-bottom:20px; }
 .dot { width:8px;height:8px;background:#4ade80;border-radius:50%;box-shadow:0 0 12px #4ade8060; }
-.content h1 { font-size:clamp(2.8rem,5.1vw,4.7rem); line-height:1.02; letter-spacing:-.055em; max-width:680px; margin-bottom:16px; }
+.content h1 { font-size:clamp(2.8rem,5.1vw,4.7rem); line-height:1.06; letter-spacing:-.028em; max-width:680px; margin-bottom:16px; }
 .content h1 span { display:block;color:#e45353; }
 .role { color:#f1d0d0; font-size:clamp(1rem,1.65vw,1.35rem); font-weight:600; margin-bottom:14px; }
 .description { color:var(--text-muted);font-size:clamp(.95rem,1.2vw,1.08rem);line-height:1.65;max-width:560px; }
@@ -15,7 +15,7 @@
 .secondary:hover { border-color:#e45353; }
 .stats { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px solid var(--border);padding-top:18px; }
 .stats div { min-width:0; }
-.stats strong { display:block;font-size:clamp(1.65rem,3vw,2.4rem);line-height:1.15;letter-spacing:-.04em; }
+.stats strong { display:block;font-size:clamp(1.65rem,3vw,2.4rem);line-height:1.15;letter-spacing:-.02em;font-weight:600;font-variant-numeric:tabular-nums; }
 .stats span { display:block;color:var(--text-muted);font-size:.78rem;margin-top:6px; }
 .credentials { display:flex;flex-wrap:wrap;gap:7px 18px;margin-top:20px;color:#c4c4ca;font-size:.78rem; }
 .credentials span:first-child { color:#f2a5a5; }

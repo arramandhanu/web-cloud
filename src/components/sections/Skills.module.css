@@ -3,7 +3,7 @@
 .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,240px);gap:20px;align-items:stretch}
 .main{min-width:0}
 .label{color:#f18b8b;font:600 .76rem var(--font-mono);text-transform:uppercase;letter-spacing:.12em;display:block;margin-bottom:8px}
-.title{font-size:clamp(1.9rem,min(3.4vw,5.7dvh),3.2rem);line-height:1.12;letter-spacing:-.04em;margin-bottom:clamp(14px,2.5dvh,24px)}
+.title{font-size:clamp(1.9rem,min(3.4vw,5.7dvh),3.2rem);line-height:1.12;letter-spacing:-.02em;margin-bottom:clamp(14px,2.5dvh,24px)}
 .categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .category{background:#141416;border:1px solid #333339;border-radius:10px;padding:clamp(10px,1.5dvh,16px);min-width:0}
 .categoryName{color:#f0a1a1;font-size:.85rem;font-weight:600;margin-bottom:8px;border-bottom:1px solid var(--border);padding-bottom:7px}

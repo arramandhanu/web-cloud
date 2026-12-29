@@ -41,7 +41,7 @@
 
 .title {
     font-size: 1.8rem;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--text);
 }
 
@@ -200,7 +200,7 @@
 .container{width:100%;max-width:1320px;padding-inline:32px}
 .header{text-align:left;margin-bottom:clamp(14px,2.5dvh,28px)}
 .label{color:#f18b8b;font:600 .76rem var(--font-mono);letter-spacing:.12em}
-.title{font-size:clamp(1.9rem,min(3.4vw,5.7dvh),3.2rem);line-height:1.12;letter-spacing:-.04em}
+.title{font-size:clamp(1.9rem,min(3.4vw,5.7dvh),3.2rem);line-height:1.12;letter-spacing:-.02em}
 .content{grid-template-columns:minmax(200px,.65fr) minmax(0,1.35fr);gap:20px;align-items:start}
 .info{background:#141416;border:1px solid #333339;border-radius:14px;padding:clamp(16px,2.5dvh,28px)}
 .info h3{font-size:1.05rem}
