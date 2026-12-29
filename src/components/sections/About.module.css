@@ -216,3 +216,11 @@
         font-size: 2rem;
     }
 }
+/* Keep the original layout while allowing the YAML panel to fit narrow screens. */
+.content > * { min-width: 0; }
+.codeWindow { min-width: 0; max-width: 100%; }
+.code { overflow-x: auto; }
+@media (max-width: 640px) {
+    .highlights { grid-template-columns: minmax(0, 1fr); }
+    .highlight { min-width: 0; }
+}
