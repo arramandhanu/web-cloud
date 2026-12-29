@@ -26,3 +26,31 @@
 :global(body):has(.portfolioPanels):not(:has(.portfolioPanels > :global(#contact):target)) > :global(footer) {
     display: none;
 }
+
+/* A bounded desktop shell: document scroll is disabled, only a view with
+   genuinely overflowing content can scroll within its own viewport. */
+@media (min-width: 901px) and (min-height: 500px) {
+    :global(html):has(.portfolioPanels), :global(body):has(.portfolioPanels) {
+        height: 100%;
+        overflow: hidden;
+        overscroll-behavior: none;
+    }
+    .portfolioPanels {
+        height: 100dvh;
+        min-height: 0;
+        overflow: hidden;
+    }
+    .portfolioPanels > section:is(:global(#home), :global(#about), :global(#services), :global(#skills), :global(#projects), :global(#contact)) {
+        height: calc(100dvh - var(--header-height));
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scroll-margin-top: 0;
+    }
+    .portfolioPanels:not(:has(> section:target)) > section:first-child,
+    .portfolioPanels > section:target {
+        display: flex;
+        align-items: safe center;
+    }
+    :global(body):has(.portfolioPanels) > :global(footer) { display: none; }
+}

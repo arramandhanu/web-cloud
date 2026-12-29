@@ -87,9 +87,10 @@ export function Skills() {
                                     <div className={styles.skillGrid}>
                                         {category.skills.map((skill) => (
                                             <div key={skill.name} className={styles.skill}>
-                                                <img
+                                                <Image
                                                     src={skill.icon}
-                                                    alt={skill.name}
+                                                    alt=""
+                                                    unoptimized
                                                     width={14}
                                                     height={14}
                                                     className={styles.skillIcon}

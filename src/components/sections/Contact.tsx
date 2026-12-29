@@ -82,20 +82,22 @@ export function Contact() {
                     <form onSubmit={handleSubmit} className={styles.form}>
                         <div className={styles.row}>
                             <div className={styles.field}>
-                                <label>Name</label>
+                                <label htmlFor="contact-name">Name</label>
                                 <input
                                     type="text"
                                     placeholder="Your name"
+                                    id="contact-name"
                                     value={form.name}
                                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                                     required
                                 />
                             </div>
                             <div className={styles.field}>
-                                <label>Email</label>
+                                <label htmlFor="contact-email">Email</label>
                                 <input
                                     type="email"
                                     placeholder="your@email.com"
+                                    id="contact-email"
                                     value={form.email}
                                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                                     required
@@ -103,26 +105,28 @@ export function Contact() {
                             </div>
                         </div>
                         <div className={styles.field}>
-                            <label>Subject</label>
+                            <label htmlFor="contact-subject">Subject</label>
                             <input
                                 type="text"
                                 placeholder="Project inquiry"
-                                value={form.subject}
+                                id="contact-subject"
+                                    value={form.subject}
                                 onChange={(e) => setForm({ ...form, subject: e.target.value })}
                                 required
                             />
                         </div>
                         <div className={styles.field}>
-                            <label>Message</label>
+                            <label htmlFor="contact-message">Message</label>
                             <textarea
                                 placeholder="Tell me about your project..."
                                 rows={4}
-                                value={form.message}
+                                id="contact-message"
+                                    value={form.message}
                                 onChange={(e) => setForm({ ...form, message: e.target.value })}
                                 required
                             />
                         </div>
-                        <button type="submit" className={styles.submit} disabled={status === 'sending'}>
+                        <button type="submit" aria-live="polite" className={styles.submit} disabled={status === 'sending'}>
                             {status === 'idle' && 'Send Message'}
                             {status === 'sending' && 'Sending...'}
                             {status === 'sent' && '✓ Sent!'}
