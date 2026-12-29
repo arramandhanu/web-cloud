@@ -115,3 +115,16 @@
         grid-template-columns: 1fr;
     }
 }
+.intro { color: var(--text-muted); max-width: 650px; margin: 12px auto 0; font-size: .95rem; }
+.card { display: flex; flex-direction: column; padding: 24px; }
+.number { color: #f08080; font: 500 .72rem var(--font-mono); letter-spacing: .08em; margin-bottom: 15px; }
+.cardTitle { font-size: 1.12rem; line-height: 1.35; }
+.cardDescription { font-size: .9rem; line-height: 1.65; }
+.features { margin-top: auto; }
+.deliverable { border-top: 1px solid var(--border); padding-top: 14px; margin-top: 18px; color: var(--text-muted); font-size: .78rem; }
+.deliverable strong { display:block; color: var(--text); font: 600 .68rem var(--font-mono); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 5px; }
+.cta { display:flex; align-items:center; justify-content:space-between; gap:20px; border-top:1px solid var(--border); margin-top:30px; padding-top:24px; font-size:.9rem; color:var(--text-muted); }
+.cta a { background:var(--accent); color:white; padding:12px 20px; border-radius:6px; white-space:nowrap; font-weight:600; }
+.cta a:hover { background:var(--accent-light); }
+.cta a:focus-visible { outline:2px solid white; outline-offset:3px; }
+@media(max-width:640px){.cta{align-items:flex-start;flex-direction:column;}}

@@ -5,11 +5,11 @@ import Link from 'next/link'
 import styles from './Header.module.css'
 
 const navItems = [
-    { href: '#about', label: 'About' },
-    { href: '#services', label: 'Services' },
-    { href: '#skills', label: 'Skills' },
-    { href: '#projects', label: 'Projects' },
-    { href: '#contact', label: 'Contact' },
+    { href: '/#about', label: 'About' },
+    { href: '/#services', label: 'Services' },
+    { href: '/#skills', label: 'Skills' },
+    { href: '/#projects', label: 'Projects' },
+    { href: '/#contact', label: 'Contact' },
 ]
 
 export function Header() {
@@ -39,14 +39,14 @@ export function Header() {
 
                 <nav className={`${styles.nav} ${menuOpen ? styles.open : ''}`}>
                     {navItems.map((item) => (
-                        <a
+                        <Link
                             key={item.href}
                             href={item.href}
                             className={styles.navLink}
                             onClick={() => setMenuOpen(false)}
                         >
                             {item.label}
-                        </a>
+                        </Link>
                     ))}
                 </nav>
 

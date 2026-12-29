@@ -159,3 +159,7 @@
         z-index: 101;
     }
 }
+@media (max-width: 768px) {
+    .nav:not(.open) { visibility: hidden; }
+    .nav.open { visibility: visible; }
+}
