@@ -22,3 +22,7 @@
 .compact .stageItem{padding:4px;min-height:28px;gap:4px}
 .compact .nodeMark{width:4px;height:4px}
 @media(max-width:700px){.flow{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px}.stage:not(:last-child)::after{display:none}.compact .flow{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}.compact .stageItem{font-size:.7rem}.compact .stage h3{font-size:.76rem}.architecture figcaption{font-size:.62rem;flex-wrap:wrap}}
+
+.stageItem{align-items:flex-start;gap:6px}
+.nodeText{min-width:0;overflow-wrap:anywhere;align-self:center}
+@media(max-width:1000px){.stageItem{flex-wrap:wrap}}

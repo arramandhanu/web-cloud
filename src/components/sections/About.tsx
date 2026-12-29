@@ -15,8 +15,8 @@ export function About() {
             <div className={styles.container}>
                 <header className={styles.header}>
                     <span className={styles.label}>About me</span>
-                    <h2>Engineering infrastructure that lasts.</h2>
-                    <p>16+ years in infrastructure, with 8+ years focused on DevOps and cloud engineering. I take ownership from architecture and automation through production operations.</p>
+                    <h2>My background</h2>
+                    <p>I started working in infrastructure in 2010 and have spent the last 8+ years in DevOps and cloud engineering. My work has covered fintech, telecom, e-commerce and government systems.</p>
                 </header>
                 <div className={styles.layout}>
                     <div className={styles.profile}>

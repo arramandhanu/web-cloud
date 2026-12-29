@@ -1,72 +1,73 @@
 import Image from 'next/image'
+import { TechMark } from '@/components/TechBadge'
 import styles from './Skills.module.css'
 
 const skillCategories = [
     {
         name: 'Cloud Platforms',
         skills: [
-            { name: 'AWS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg' },
-            { name: 'GCP', icon: 'https://cdn.simpleicons.org/googlecloud/4285F4' },
-            { name: 'Azure', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg' },
-            { name: 'Alibaba', icon: 'https://cdn.simpleicons.org/alibabacloud/FF6A00' },
-            { name: 'OCI', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/oracle/oracle-original.svg' },
+            { name: 'AWS' },
+            { name: 'GCP' },
+            { name: 'Azure' },
+            { name: 'Alibaba' },
+            { name: 'OCI' },
         ],
     },
     {
         name: 'Containers',
         skills: [
-            { name: 'Docker', icon: 'https://cdn.simpleicons.org/docker/2496ED' },
-            { name: 'Kubernetes', icon: 'https://cdn.simpleicons.org/kubernetes/326CE5' },
-            { name: 'Helm', icon: 'https://cdn.simpleicons.org/helm/0F1689' },
-            { name: 'Podman', icon: 'https://cdn.simpleicons.org/podman/892CA0' },
+            { name: 'Docker' },
+            { name: 'Kubernetes' },
+            { name: 'Helm' },
+            { name: 'Podman' },
         ],
     },
     {
         name: 'CI/CD & GitOps',
         skills: [
-            { name: 'GitLab CI', icon: 'https://cdn.simpleicons.org/gitlab/FC6D26' },
-            { name: 'GitHub Actions', icon: 'https://cdn.simpleicons.org/githubactions/2088FF' },
-            { name: 'ArgoCD', icon: 'https://cdn.simpleicons.org/argo/EF7B4D' },
-            { name: 'Jenkins', icon: 'https://cdn.simpleicons.org/jenkins/D24939' },
+            { name: 'GitLab CI' },
+            { name: 'GitHub Actions' },
+            { name: 'ArgoCD' },
+            { name: 'Jenkins' },
         ],
     },
     {
         name: 'IaC',
         skills: [
-            { name: 'Terraform', icon: 'https://cdn.simpleicons.org/terraform/844FBA' },
-            { name: 'Ansible', icon: 'https://cdn.simpleicons.org/ansible/EE0000' },
-            { name: 'Pulumi', icon: 'https://cdn.simpleicons.org/pulumi/8A3391' },
+            { name: 'Terraform' },
+            { name: 'Ansible' },
+            { name: 'Pulumi' },
         ],
     },
     {
         name: 'Monitoring',
         skills: [
-            { name: 'Prometheus', icon: 'https://cdn.simpleicons.org/prometheus/E6522C' },
-            { name: 'Grafana', icon: 'https://cdn.simpleicons.org/grafana/F46800' },
-            { name: 'Datadog', icon: 'https://cdn.simpleicons.org/datadog/632CA6' },
+            { name: 'Prometheus' },
+            { name: 'Grafana' },
+            { name: 'Datadog' },
         ],
     },
     {
         name: 'Programming',
         skills: [
-            { name: 'Python', icon: 'https://cdn.simpleicons.org/python/3776AB' },
-            { name: 'Go', icon: 'https://cdn.simpleicons.org/go/00ADD8' },
-            { name: 'Bash', icon: 'https://cdn.simpleicons.org/gnubash/4EAA25' },
+            { name: 'Python' },
+            { name: 'Go' },
+            { name: 'Bash' },
         ],
     },
     {
         name: 'Security',
         skills: [
-            { name: 'Vault', icon: 'https://cdn.simpleicons.org/vault/FFEC6E' },
-            { name: 'Cloudflare', icon: 'https://cdn.simpleicons.org/cloudflare/F38020' },
+            { name: 'Vault' },
+            { name: 'Cloudflare' },
         ],
     },
     {
         name: 'OS',
         skills: [
-            { name: 'Linux', icon: 'https://cdn.simpleicons.org/linux/FCC624' },
-            { name: 'Ubuntu', icon: 'https://cdn.simpleicons.org/ubuntu/E95420' },
-            { name: 'Rocky', icon: 'https://cdn.simpleicons.org/rockylinux/10B981' },
+            { name: 'Linux' },
+            { name: 'Ubuntu' },
+            { name: 'Rocky' },
         ],
     },
 ]
@@ -87,14 +88,7 @@ export function Skills() {
                                     <div className={styles.skillGrid}>
                                         {category.skills.map((skill) => (
                                             <div key={skill.name} className={styles.skill}>
-                                                <Image
-                                                    src={skill.icon}
-                                                    alt=""
-                                                    unoptimized
-                                                    width={14}
-                                                    height={14}
-                                                    className={styles.skillIcon}
-                                                />
+                                                <TechMark label={skill.name}/>
                                                 <span className={styles.skillName}>{skill.name}</span>
                                             </div>
                                         ))}

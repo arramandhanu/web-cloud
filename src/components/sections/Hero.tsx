@@ -1,13 +1,14 @@
 'use client'
 
 import { useState } from 'react'
+import { TechBadge } from '@/components/TechBadge'
 import styles from './Hero.module.css'
 
 const demos = [
-    { name: 'Cloud', command: 'terraform plan', stack: ['AWS / GCP', 'Terraform', 'ECS / Kubernetes'], stages: ['Define', 'Review', 'Provision'], lines: ['Load infrastructure modules', 'Validate environment configuration', 'Review resource changes'], outcome: 'Reproducible infrastructure' },
-    { name: 'Kubernetes', command: 'kubectl get deployments -A', stack: ['EKS / GKE', 'RKE2', 'Helm'], stages: ['Build', 'Deploy', 'Verify'], lines: ['Package workload configuration', 'Apply desired cluster state', 'Check rollout and readiness'], outcome: 'Consistent workload delivery' },
-    { name: 'GitOps', command: 'argocd app sync demo', stack: ['Argo CD', 'GitHub Actions', 'GitLab CI'], stages: ['Commit', 'Validate', 'Sync'], lines: ['Review change in Git', 'Run build and security checks', 'Reconcile desired state'], outcome: 'Reviewable release workflow' },
-    { name: 'Reliability', command: 'kubectl rollout status deployment/demo', stack: ['Grafana', 'Prometheus', 'CloudWatch'], stages: ['Detect', 'Diagnose', 'Recover'], lines: ['Inspect workload health', 'Correlate logs and metrics', 'Verify recovery and document findings'], outcome: 'Observable production systems' },
+    { name: 'Cloud', command: 'terraform plan', stack: ['AWS', 'GCP', 'Terraform', 'ECS', 'Kubernetes'], stages: ['Define', 'Review', 'Provision'], lines: ['Load infrastructure modules', 'Validate environment configuration', 'Review resource changes'], outcome: 'Plan reviewed' },
+    { name: 'Kubernetes', command: 'kubectl get deployments -A', stack: ['EKS', 'GKE', 'RKE2', 'Helm'], stages: ['Build', 'Deploy', 'Verify'], lines: ['Package workload configuration', 'Apply desired cluster state', 'Check rollout and readiness'], outcome: 'Deployment ready' },
+    { name: 'GitOps', command: 'argocd app sync demo', stack: ['Argo CD', 'GitHub Actions', 'GitLab CI'], stages: ['Commit', 'Validate', 'Sync'], lines: ['Review change in Git', 'Run build and security checks', 'Reconcile desired state'], outcome: 'GitOps sync complete' },
+    { name: 'Reliability', command: 'kubectl rollout status deployment/demo', stack: ['Grafana', 'Prometheus', 'CloudWatch'], stages: ['Detect', 'Diagnose', 'Recover'], lines: ['Inspect workload health', 'Correlate logs and metrics', 'Verify recovery and document findings'], outcome: 'Recovery check complete' },
 ]
 
 export function Hero() {
@@ -22,7 +23,7 @@ export function Hero() {
                     <div className={styles.badge}><span className={styles.dot} />Available for projects</div>
                     <h1>Hi, I&apos;m <span>Arya Ramandhanu.</span></h1>
                     <p className={styles.role}>Senior DevOps &amp; Cloud Engineer</p>
-                    <p className={styles.description}>I build, secure and operate infrastructure that teams can deploy with confidence — from cloud migrations to Kubernetes platforms and production reliability.</p>
+                    <p className={styles.description}>I work on AWS, GCP and Kubernetes. Most of my work involves cloud migrations, Terraform, CI/CD, security hardening and keeping production systems running.</p>
                     <div className={styles.actions}>
                         <a href="#contact" className={styles.primary}>Let&apos;s talk <span aria-hidden="true">↗</span></a>
                         <a href="#projects" className={styles.secondary}>View work <span aria-hidden="true">→</span></a>
@@ -45,14 +46,14 @@ export function Hero() {
                             <div className={styles.console}>
                                 <div className={styles.command}><span>$</span> {demo.command}</div>
                                 <div className={styles.output} aria-live="polite">
-                                    {executed ? <>{demo.lines.map(line => <div key={line}><span>✓</span> {line}</div>)}<p>{demo.outcome}</p></> : <p className={styles.waiting}>Select a workflow and run the illustrative preview.</p>}
+                                    {executed ? <>{demo.lines.map(line => <div key={line}><span>✓</span> {line}</div>)}<p>{demo.outcome}</p></> : <p className={styles.waiting}>Choose a workflow to see a simulated run.</p>}
                                 </div>
                             </div>
                             <div className={styles.runRow}><button type="button" onClick={() => setExecuted(!executed)}>{executed ? 'Reset preview' : 'Run preview'} <span aria-hidden="true">{executed ? '↺' : '▶'}</span></button><small>Simulated · No live infrastructure</small></div>
                         </div>
-                        <div className={styles.stack}>{demo.stack.map(item => <span key={item}>{item}</span>)}</div>
+                        <div className={styles.stack}>{demo.stack.map(item => <TechBadge key={item} label={item}/>)}</div>
                     </div>
-                    <a href="#services" className={styles.explore}>Explore my engineering services <span aria-hidden="true">→</span></a>
+                    <a href="#services" className={styles.explore}>View services <span aria-hidden="true">→</span></a>
                 </div>
             </div>
         </section>

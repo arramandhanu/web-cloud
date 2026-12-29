@@ -4,16 +4,16 @@ import { useState } from 'react'
 import styles from './Services.module.css'
 
 const services = [
-    {num:'01', title:'Cloud & Infrastructure Modernization', description:'Move applications beyond single servers or inherited infrastructure. Choose the right runtime for the workload and design isolated, reproducible environments.', features:['AWS / GCP / Alibaba / DigitalOcean','ECS / Kubernetes','Terraform / Ansible'], deliverable:'Architecture, migration plan and implemented infrastructure'},
-    {num:'02', title:'Kubernetes Platform Engineering', description:'Build or improve managed and self-hosted clusters, from greenfield deployments to recovery and lifecycle maintenance.', features:['EKS / GKE / ACK','K3s / RKE2','Helm / Argo CD'],deliverable:'Operable cluster, workload delivery and documentation'},
-    {num:'03', title:'Infrastructure as Code & CI/CD', description:'Turn manual infrastructure and releases into reviewable, repeatable workflows with reusable modules and environment separation.',features:['Terraform / Ansible','GitHub Actions / GitLab CI','Jenkins / CodeBuild'],deliverable:'IaC, deployment workflows and handover'},
-    {num:'04', title:'Production Reliability & Observability', description:'Troubleshoot infrastructure and application incidents, establish useful telemetry and improve operational recovery.',features:['Prometheus / Grafana','CloudWatch / ELK','Incident response / DR'],deliverable:'Monitoring improvements, root cause findings and runbooks'},
-    {num:'05', title:'Cloud Security & Cost Optimization',description:'Review access boundaries, secrets, workload exposure and cloud resource usage. Prioritize actionable remediation and practical cost improvements.',features:['IAM / VPN / Secrets','SAST / DAST / WAF','FinOps'],deliverable:'Prioritized findings and agreed remediation'},
-    {num:'06', title:'Fractional DevOps & Consulting',description:'Hands-on senior infrastructure support for teams that need a dedicated DevOps capability without building the entire function in-house.',features:['One-time projects','Ongoing maintenance','Architecture reviews'],deliverable:'Agreed engineering scope and ongoing operational support'},
+    {num:'01', title:'Cloud & Infrastructure Migration', description:'Migrate applications from single servers or legacy setups to AWS, GCP or Kubernetes. Set up separate dev, staging and production environments.', features:['AWS / GCP / Alibaba / DigitalOcean','ECS / Kubernetes','Terraform / Ansible'], deliverable:'Migration plan, Terraform or Ansible code, deployed infrastructure'},
+    {num:'02', title:'Kubernetes Platform Engineering', description:'Install, upgrade and troubleshoot managed or self-hosted Kubernetes clusters. Configure networking, storage, ingress and GitOps.', features:['EKS / GKE / ACK','K3s / RKE2','Helm / Argo CD'],deliverable:'Working cluster, deployment workflow and runbook'},
+    {num:'03', title:'Infrastructure as Code & CI/CD', description:'Write reusable Terraform modules and Ansible playbooks. Build CI/CD pipelines for images, tests and deployments.',features:['Terraform / Ansible','GitHub Actions / GitLab CI','Jenkins / CodeBuild'],deliverable:'Infrastructure code, CI/CD pipelines and documentation'},
+    {num:'04', title:'Monitoring & Production Support', description:'Investigate production incidents, configure metrics and logs, and set up alerting, backups and recovery procedures.',features:['Prometheus / Grafana','CloudWatch / ELK','Incident response / DR'],deliverable:'Dashboards, alerts, incident findings and runbooks'},
+    {num:'05', title:'Cloud Security & Cost Optimization',description:'Review IAM, network access, secrets, WAF and cloud spend. Fix security findings and identify unused or oversized resources.',features:['IAM / VPN / Secrets','SAST / DAST / WAF','FinOps'],deliverable:'Security and cost findings, fixes and recommendations'},
+    {num:'06', title:'DevOps Consulting & Support',description:'Work with your engineering team on infrastructure, releases, incident response and maintenance on a project or retainer basis.',features:['One-time projects','Ongoing maintenance','Architecture reviews'],deliverable:'Agreed scope, implementation and maintenance'},
 ]
 
 
-const shortNames = ['Cloud modernization', 'Kubernetes platforms', 'IaC & CI/CD', 'Reliability & observability', 'Security & FinOps', 'Fractional DevOps']
+const shortNames = ['Cloud migration', 'Kubernetes platforms', 'IaC & CI/CD', 'Reliability & observability', 'Security & FinOps', 'DevOps support']
 const categories = ['Migration', 'Orchestration', 'Delivery', 'Operations', 'Governance', 'Consulting']
 
 export function Services() {
@@ -26,7 +26,7 @@ export function Services() {
                 <header className={styles.header}>
                     <span className={styles.label}>Services</span>
                     <h2>DevOps &amp; infrastructure services</h2>
-                    <p>Hands-on engineering for SaaS, fintech and enterprise teams — from targeted migrations to ongoing platform ownership.</p>
+                    <p>DevOps, cloud infrastructure and operations for SaaS, fintech and enterprise teams.</p>
                 </header>
                 <div className={styles.layout}>
                     <div className={styles.catalog} aria-label="Select a service">
@@ -48,7 +48,7 @@ export function Services() {
                         <a className={styles.cta} href="#contact">Discuss a project <span aria-hidden="true">↗</span></a>
                     </article>
                 </div>
-                <div className={styles.bottom}><span>Available for one-time projects and ongoing engagements.</span><a href="#projects">View relevant project work <span aria-hidden="true">→</span></a></div>
+                <div className={styles.bottom}><span>Project-based and ongoing support.</span><a href="#projects">View projects <span aria-hidden="true">→</span></a></div>
             </div>
         </section>
     )

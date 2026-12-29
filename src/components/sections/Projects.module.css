@@ -27,3 +27,6 @@
 .item{padding:8px 12px;gap:3px}
 .list{gap:5px}
 .openCase{font-size:.78rem;color:#f2b0b0;font-weight:600}.openCase:hover{color:white}
+
+.stackSection{margin:0 0 16px;padding:14px;background:#111114;border:1px solid var(--border);border-radius:9px}
+.stackSection>h4{font-size:.95rem;margin:0 0 12px}
