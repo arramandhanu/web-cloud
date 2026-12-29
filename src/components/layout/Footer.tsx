@@ -18,11 +18,11 @@ export function Footer() {
                     </div>
 
                     <div className={styles.links}>
-                        <a href="#about">About</a>
-                        <a href="#services">Services</a>
-                        <a href="#skills">Skills</a>
-                        <a href="#projects">Projects</a>
-                        <a href="#contact">Contact</a>
+                        <Link href="/#about">About</Link>
+                        <Link href="/#services">Services</Link>
+                        <Link href="/#skills">Skills</Link>
+                        <Link href="/#projects">Projects</Link>
+                        <Link href="/#contact">Contact</Link>
                     </div>
 
                     <div className={styles.social}>
