@@ -1,0 +1,24 @@
+.architecture{background:#0b0c0e;border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:0}
+.architecture figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid var(--border);color:var(--text-muted);font:.72rem var(--font-mono)}
+.architectureLabel{color:#f3d1d1;display:flex;gap:7px;align-items:center;font-weight:600}
+.architectureLabel i{width:6px;height:6px;display:block;background:#d85e5e;border-radius:50%;box-shadow:0 0 8px #b91c1c}
+.flow{padding:24px;display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:18px;list-style:none;background-image:radial-gradient(#303034 1px,transparent 1px);background-size:17px 17px}
+.stage{position:relative;background:#151517;border:1px solid #393034;border-radius:7px;min-width:0;padding:11px;display:flex;flex-direction:column}
+.stage:not(:last-child)::after{content:'→';position:absolute;right:-18px;top:45%;width:17px;text-align:center;color:#eb7979;font-size:17px}
+.stageIndex{font: .7rem var(--font-mono);color:#ed8585;margin-bottom:5px}
+.stage h3{font-size:.86rem;line-height:1.35;margin:0 0 9px}
+.stageItems{display:grid;gap:6px}
+.stageItem{display:flex;align-items:center;gap:6px;min-height:35px;overflow-wrap:anywhere;padding:6px 7px;color:#dedee3;background:#1c1c20;border:1px solid #37373b;border-radius:4px;font-size:.72rem;line-height:1.35}
+.nodeMark{width:6px;height:6px;flex:none;background:#d77979;border-radius:2px}
+.stage p{margin-top:auto;padding-top:8px;color:var(--text-muted);font-size:.72rem}
+.diagramNote{margin:0;padding:13px 20px;border-top:1px solid var(--border);font-size:.78rem;color:var(--text-muted)}
+.compact{border:0;border-radius:0;border-block:1px solid var(--border)}
+.compact figcaption{padding:9px 14px;font-size:.58rem}
+.compact .flow{gap:12px;padding:13px}
+.compact .stage{padding:7px}
+.compact .stage:not(:last-child)::after{right:-12px;width:11px;font-size:12px}
+.compact .stage h3{font-size:.68rem}
+.compact .stageIndex,.compact .stageItem{font-size:.6rem}
+.compact .stageItem{padding:4px;min-height:28px;gap:4px}
+.compact .nodeMark{width:4px;height:4px}
+@media(max-width:700px){.flow{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px}.stage:not(:last-child)::after{display:none}.compact .flow{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}.compact .stageItem{font-size:.7rem}.compact .stage h3{font-size:.76rem}.architecture figcaption{font-size:.62rem;flex-wrap:wrap}}
