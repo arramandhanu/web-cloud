@@ -163,3 +163,25 @@
     .nav:not(.open) { visibility: hidden; }
     .nav.open { visibility: visible; }
 }
+
+.header {
+    height: var(--header-height);
+    padding: 0;
+    display: flex;
+    align-items: center;
+    background: rgba(10,10,11,.96);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(14px);
+}
+.container { width:100%; max-width:1320px; padding-inline:32px; }
+.nav { gap: 28px; }
+.navLink.active::after { background: #e45454; }
+@media (max-width: 900px) {
+    .container { padding-inline:20px; }
+    .nav { gap:16px; }
+}
+@media (max-width: 768px) {
+    .nav { top:0; height:100dvh; overflow-y:auto; gap:18px; padding:70px 20px 24px; }
+    .logoText { font-size:1rem; }
+    .menuToggle { width:36px; height:36px; }
+}

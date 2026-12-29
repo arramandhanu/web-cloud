@@ -1,116 +1,60 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import styles from './Hero.module.css'
 
-const specialties = [
-    'Kubernetes',
-    'Terraform',
-    'CI/CD Pipelines',
-    'Cloud Architecture',
-    'GitOps',
+const demos = [
+    { name: 'Cloud', command: 'terraform plan', stack: ['AWS / GCP', 'Terraform', 'ECS / Kubernetes'], stages: ['Define', 'Review', 'Provision'], lines: ['Load infrastructure modules', 'Validate environment configuration', 'Review resource changes'], outcome: 'Reproducible infrastructure' },
+    { name: 'Kubernetes', command: 'kubectl get deployments -A', stack: ['EKS / GKE', 'RKE2', 'Helm'], stages: ['Build', 'Deploy', 'Verify'], lines: ['Package workload configuration', 'Apply desired cluster state', 'Check rollout and readiness'], outcome: 'Consistent workload delivery' },
+    { name: 'GitOps', command: 'argocd app sync demo', stack: ['Argo CD', 'GitHub Actions', 'GitLab CI'], stages: ['Commit', 'Validate', 'Sync'], lines: ['Review change in Git', 'Run build and security checks', 'Reconcile desired state'], outcome: 'Reviewable release workflow' },
+    { name: 'Reliability', command: 'kubectl rollout status deployment/demo', stack: ['Grafana', 'Prometheus', 'CloudWatch'], stages: ['Detect', 'Diagnose', 'Recover'], lines: ['Inspect workload health', 'Correlate logs and metrics', 'Verify recovery and document findings'], outcome: 'Observable production systems' },
 ]
 
 export function Hero() {
-    const [currentIndex, setCurrentIndex] = useState(0)
-    const [displayText, setDisplayText] = useState('')
-    const [isDeleting, setIsDeleting] = useState(false)
-
-    useEffect(() => {
-        const current = specialties[currentIndex]
-        const timeout = setTimeout(() => {
-            if (!isDeleting) {
-                if (displayText.length < current.length) {
-                    setDisplayText(current.slice(0, displayText.length + 1))
-                } else {
-                    setTimeout(() => setIsDeleting(true), 2000)
-                }
-            } else {
-                if (displayText.length > 0) {
-                    setDisplayText(current.slice(0, displayText.length - 1))
-                } else {
-                    setIsDeleting(false)
-                    setCurrentIndex((prev) => (prev + 1) % specialties.length)
-                }
-            }
-        }, isDeleting ? 50 : 100)
-
-        return () => clearTimeout(timeout)
-    }, [displayText, isDeleting, currentIndex])
+    const [selected, setSelected] = useState(0)
+    const [executed, setExecuted] = useState(false)
+    const demo = demos[selected]
 
     return (
         <section id="home" className={styles.hero}>
             <div className={styles.container}>
                 <div className={styles.content}>
-                    <div className={styles.badge}>
-                        <span className={styles.dot}></span>
-                        <span>Available for projects</span>
-                    </div>
-
-                    <h1 className={styles.title}>
-                        Hi, I&apos;m <span className={styles.name}>Arya</span><br />
-                        <span className={styles.name}>Ramandhanu</span>
-                    </h1>
-
-                    <div className={styles.specialtyWrapper}>
-                        <span className={styles.specialtyLabel}>$ expertise --show</span>
-                        <div className={styles.specialty}>
-                            <span className={styles.typing}>{displayText}</span>
-                            <span className={styles.cursor}></span>
-                        </div>
-                    </div>
-
-                    <p className={styles.description}>
-                        DevOps Engineer & Cloud Architect with 15+ years of infrastructure experience.
-                        Building robust, scalable systems across AWS, GCP, and Azure.
-                    </p>
-
+                    <div className={styles.badge}><span className={styles.dot} />Available for projects</div>
+                    <h1>Hi, I&apos;m <span>Arya Ramandhanu.</span></h1>
+                    <p className={styles.role}>Senior DevOps &amp; Cloud Engineer</p>
+                    <p className={styles.description}>I build, secure and operate infrastructure that teams can deploy with confidence — from cloud migrations to Kubernetes platforms and production reliability.</p>
                     <div className={styles.actions}>
-                        <a href="#contact" className={styles.btnPrimary}>
-                            Let&apos;s Talk
-                        </a>
-                        <a href="#projects" className={styles.btnSecondary}>
-                            View Work
-                        </a>
+                        <a href="#contact" className={styles.primary}>Let&apos;s talk <span aria-hidden="true">↗</span></a>
+                        <a href="#projects" className={styles.secondary}>View work <span aria-hidden="true">→</span></a>
                     </div>
-
                     <div className={styles.stats}>
-                        <div className={styles.stat}>
-                            <span className={styles.statNumber}>15+</span>
-                            <span className={styles.statLabel}>Years Infra</span>
-                        </div>
-                        <div className={styles.stat}>
-                            <span className={styles.statNumber}>8+</span>
-                            <span className={styles.statLabel}>Years DevOps</span>
-                        </div>
-                        <div className={styles.stat}>
-                            <span className={styles.statNumber}>10+</span>
-                            <span className={styles.statLabel}>Projects</span>
-                        </div>
+                        <div><strong>16+</strong><span>Years infrastructure</span></div>
+                        <div><strong>8+</strong><span>Years DevOps</span></div>
+                        <div><strong>10+</strong><span>Projects</span></div>
                     </div>
+                    <div className={styles.credentials}><span>FinOps Certified Engineer</span><span>Remote · UTC+7</span></div>
                 </div>
-
                 <div className={styles.visual}>
-                    <div className={styles.terminalWindow}>
-                        <div className={styles.terminalHeader}>
-                            <span className={styles.terminalDot} style={{ background: '#ff5f56' }}></span>
-                            <span className={styles.terminalDot} style={{ background: '#ffbd2e' }}></span>
-                            <span className={styles.terminalDot} style={{ background: '#27c93f' }}></span>
-                            <span className={styles.terminalTitle}>terminal</span>
-                        </div>
+                    <div className={styles.terminal}>
+                        <div className={styles.terminalHeader}><div className={styles.lights} aria-hidden="true"><i/><i/><i/></div><span>infrastructure/workflows</span><span className={styles.preview}>DEMO</span></div>
                         <div className={styles.terminalBody}>
-                            <div className={styles.terminalLine}><span className={styles.prompt}>$</span> kubectl get pods -A</div>
-                            <div className={styles.terminalLine}><span className={styles.prompt}>$</span> terraform plan</div>
-                            <div className={styles.terminalLine}><span className={styles.prompt}>$</span> docker build -t app .</div>
-                            <div className={styles.terminalLine}><span className={styles.prompt}>$</span> ansible-playbook deploy.yml</div>
-                            <div className={styles.terminalLine}><span className={styles.prompt}>$</span> argocd sync app</div>
-                            <div className={styles.terminalLine}><span className={styles.prompt}>$</span> helm upgrade --install</div>
+                            <div className={styles.controls} aria-label="Select workflow">
+                                {demos.map((item, index) => <button type="button" aria-pressed={selected === index} key={item.name} onClick={() => { setSelected(index); setExecuted(false) }}>{item.name}</button>)}
+                            </div>
+                            <div className={styles.flow} aria-label="Workflow stages">{demo.stages.map((stage, index) => <div key={stage} className={executed ? styles.complete : ''}><span>{executed ? '✓' : String(index + 1).padStart(2, '0')}</span>{stage}</div>)}</div>
+                            <div className={styles.console}>
+                                <div className={styles.command}><span>$</span> {demo.command}</div>
+                                <div className={styles.output} aria-live="polite">
+                                    {executed ? <>{demo.lines.map(line => <div key={line}><span>✓</span> {line}</div>)}<p>{demo.outcome}</p></> : <p className={styles.waiting}>Select a workflow and run the illustrative preview.</p>}
+                                </div>
+                            </div>
+                            <div className={styles.runRow}><button type="button" onClick={() => setExecuted(!executed)}>{executed ? 'Reset preview' : 'Run preview'} <span aria-hidden="true">{executed ? '↺' : '▶'}</span></button><small>Simulated · No live infrastructure</small></div>
                         </div>
+                        <div className={styles.stack}>{demo.stack.map(item => <span key={item}>{item}</span>)}</div>
                     </div>
+                    <a href="#services" className={styles.explore}>Explore my engineering services <span aria-hidden="true">→</span></a>
                 </div>
             </div>
-
-            <div className={styles.bgGlow}></div>
         </section>
     )
 }

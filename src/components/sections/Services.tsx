@@ -1,3 +1,6 @@
+'use client'
+
+import { useState } from 'react'
 import styles from './Services.module.css'
 
 const services = [
@@ -9,27 +12,43 @@ const services = [
     {num:'06', title:'Fractional DevOps & Consulting',description:'Hands-on senior infrastructure support for teams that need a dedicated DevOps capability without building the entire function in-house.',features:['One-time projects','Ongoing maintenance','Architecture reviews'],deliverable:'Agreed engineering scope and ongoing operational support'},
 ]
 
+
+const shortNames = ['Cloud modernization', 'Kubernetes platforms', 'IaC & CI/CD', 'Reliability & observability', 'Security & FinOps', 'Fractional DevOps']
+const categories = ['Migration', 'Orchestration', 'Delivery', 'Operations', 'Governance', 'Consulting']
+
 export function Services() {
+    const [selected, setSelected] = useState(0)
+    const service = services[selected]
+
     return (
         <section id="services" className={styles.services}>
             <div className={styles.container}>
-                <div className={styles.header}>
-                    <span className={styles.label}>WHAT I DO</span>
-                    <h2 className={styles.title}>DevOps &amp; Infrastructure Services</h2>
-                    <p className={styles.intro}>Hands-on engineering for SaaS, fintech and enterprise teams. From a focused migration to ongoing infrastructure ownership.</p>
+                <header className={styles.header}>
+                    <span className={styles.label}>Services</span>
+                    <h2>DevOps &amp; infrastructure services</h2>
+                    <p>Hands-on engineering for SaaS, fintech and enterprise teams — from targeted migrations to ongoing platform ownership.</p>
+                </header>
+                <div className={styles.layout}>
+                    <div className={styles.catalog} aria-label="Select a service">
+                        {services.map((item, index) => (
+                            <button type="button" key={item.num} aria-pressed={selected === index}
+                                onClick={() => setSelected(index)} className={styles.card}>
+                                <span className={styles.index}>{categories[index]}</span>
+                                <span className={styles.cardName}>{shortNames[index]}</span>
+                                <span className={styles.arrow} aria-hidden="true">↗</span>
+                            </button>
+                        ))}
+                    </div>
+                    <article className={styles.detail} aria-live="polite">
+                        <span className={styles.detailLabel}>Service overview</span>
+                        <h3>{service.title}</h3>
+                        <p className={styles.description}>{service.description}</p>
+                        <div className={styles.features}><h4>Technology &amp; capabilities</h4><div>{service.features.map(feature => <span key={feature}>{feature}</span>)}</div></div>
+                        <div className={styles.deliverable}><h4>Typical scope</h4><p>{service.deliverable}</p></div>
+                        <a className={styles.cta} href="#contact">Discuss a project <span aria-hidden="true">↗</span></a>
+                    </article>
                 </div>
-                <div className={styles.grid}>
-                    {services.map(service => (
-                        <article key={service.title} className={styles.card}>
-                            <span className={styles.number}>{service.num} / SERVICE</span>
-                            <h3 className={styles.cardTitle}>{service.title}</h3>
-                            <p className={styles.cardDescription}>{service.description}</p>
-                            <div className={styles.features}>{service.features.map(feature=><span key={feature} className={styles.feature}>{feature}</span>)}</div>
-                            <p className={styles.deliverable}><strong>Typical scope</strong>{service.deliverable}</p>
-                        </article>
-                    ))}
-                </div>
-                <div className={styles.cta}><p>Need a focused infrastructure review or help with an existing platform?</p><a href="#contact">Discuss a project <span aria-hidden="true">↗</span></a></div>
+                <div className={styles.bottom}><span>Available for one-time projects and ongoing engagements.</span><a href="#projects">View relevant project work <span aria-hidden="true">→</span></a></div>
             </div>
         </section>
     )

@@ -1,14 +1,15 @@
 import { Hero, About, Services, Skills, Projects, Contact } from '@/components/sections'
+import styles from './page.module.css'
 
 export default function HomePage() {
-  return (
-    <>
-      <Hero />
-      <About />
-      <Services />
-      <Skills />
-      <Projects />
-      <Contact />
-    </>
-  )
+    return (
+        <div className={styles.portfolioPanels}>
+            <Hero />
+            <About />
+            <Services />
+            <Skills />
+            <Projects />
+            <Contact />
+        </div>
+    )
 }

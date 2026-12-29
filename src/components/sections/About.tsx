@@ -1,87 +1,40 @@
 import styles from './About.module.css'
 
+const expertise = [
+    { title: 'Cloud architecture', detail: 'AWS, GCP, Azure and hybrid infrastructure', icon: '☁' },
+    { title: 'Infrastructure as code', detail: 'Terraform and Ansible automation', icon: '{ }' },
+    { title: 'Container platforms', detail: 'Kubernetes, ECS, Docker and Helm', icon: '◇' },
+    { title: 'CI/CD & GitOps', detail: 'Argo CD, GitHub Actions, GitLab CI and Jenkins', icon: '⇄' },
+    { title: 'Security & FinOps', detail: 'IAM, secrets, private access and cost controls', icon: '⊙' },
+    { title: 'Observability', detail: 'Prometheus, Grafana, CloudWatch and ELK', icon: '▥' },
+]
+
 export function About() {
     return (
         <section id="about" className={styles.about}>
             <div className={styles.container}>
-                <div className={styles.content}>
-                    <div className={styles.left}>
-                        <div className={styles.codeWindow}>
-                            <div className={styles.codeHeader}>
-                                <span className={styles.dot} style={{ background: '#ff5f56' }} />
-                                <span className={styles.dot} style={{ background: '#ffbd2e' }} />
-                                <span className={styles.dot} style={{ background: '#27c93f' }} />
-                                <span className={styles.fileName}>about.yaml</span>
-                            </div>
-                            <pre className={styles.code}>
-                                <div><span className={styles.yamlKey}>name:</span> <span className={styles.yamlString}>"Arya Ramandhanu"</span></div>
-                                <div><span className={styles.yamlKey}>role:</span> <span className={styles.yamlString}>"Senior DevOps Engineer & Cloud Architect"</span></div>
-                                <div><span className={styles.yamlKey}>location:</span> <span className={styles.yamlString}>"Indonesia"</span></div>
-                                <div><span className={styles.yamlKey}>experience:</span></div>
-                                <div><span className={styles.yamlIndent} /><span className={styles.yamlKey}>infrastructure:</span> <span className={styles.yamlString}>"15+ years"</span></div>
-                                <div><span className={styles.yamlIndent} /><span className={styles.yamlKey}>devops:</span> <span className={styles.yamlString}>"8+ years"</span></div>
-                                <div><span className={styles.yamlIndent} /><span className={styles.yamlKey}>cloud:</span> <span className={styles.yamlString}>"AWS, GCP, Azure,</span></div>
-                                <div><span className={styles.yamlIndent} /><span className={styles.yamlIndent} /><span className={styles.yamlString}>Alibaba Cloud, OCI"</span></div>
-                                <div><span className={styles.yamlKey}>specializations:</span></div>
-                                <div><span className={styles.yamlIndent} /><span className={styles.yamlPunctuation}>-</span> <span className={styles.yamlString}>"Kubernetes"</span></div>
-                                <div><span className={styles.yamlIndent} /><span className={styles.yamlPunctuation}>-</span> <span className={styles.yamlString}>"Cloud Native Architecture"</span></div>
-                                <div><span className={styles.yamlIndent} /><span className={styles.yamlPunctuation}>-</span> <span className={styles.yamlString}>"Terraform / IaC"</span></div>
-                                <div><span className={styles.yamlIndent} /><span className={styles.yamlPunctuation}>-</span> <span className={styles.yamlString}>"CI/CD Pipelines"</span></div>
-                                <div><span className={styles.yamlIndent} /><span className={styles.yamlPunctuation}>-</span> <span className={styles.yamlString}>"GitOps"</span></div>
-                                <div><span className={styles.yamlIndent} /><span className={styles.yamlPunctuation}>-</span> <span className={styles.yamlString}>"DevSecOps & Security"</span></div>
-                                <div><span className={styles.yamlIndent} /><span className={styles.yamlPunctuation}>-</span> <span className={styles.yamlString}>"Observability"</span></div>
-                                <div><span className={styles.yamlKey}>certifications:</span></div>
-                                <div><span className={styles.yamlIndent} /><span className={styles.yamlPunctuation}>-</span> <span className={styles.yamlString}>"FinOps Certified"</span></div>
-                            </pre>
-                        </div>
+                <header className={styles.header}>
+                    <span className={styles.label}>About me</span>
+                    <h2>Engineering infrastructure that lasts.</h2>
+                    <p>16+ years in infrastructure, with 8+ years focused on DevOps and cloud engineering. I take ownership from architecture and automation through production operations.</p>
+                </header>
+                <div className={styles.layout}>
+                    <div className={styles.profile}>
+                        <div className={styles.codeHeader}><span className={styles.lights} aria-hidden="true"><i/><i/><i/></span><span>about.yaml</span></div>
+                        <dl className={styles.facts}>
+                            <div><dt>name</dt><dd>Arya Ramandhanu</dd></div>
+                            <div><dt>role</dt><dd>Senior DevOps &amp; Cloud Engineer</dd></div>
+                            <div><dt>location</dt><dd>Indonesia · UTC+7</dd></div>
+                            <div><dt>experience</dt><dd>16+ years infrastructure · 8+ years DevOps</dd></div>
+                            <div><dt>platforms</dt><dd>AWS, GCP, Azure, Alibaba Cloud, OCI</dd></div>
+                            <div><dt>industries</dt><dd>Fintech, telecom, e-commerce, government</dd></div>
+                        </dl>
+                        <a className={styles.cert} href="#skills"><span className={styles.certIcon} aria-hidden="true">✓</span><div><strong>FinOps Certified Engineer</strong><small>Cloud financial management</small></div><span aria-hidden="true">↗</span></a>
                     </div>
-
-                    <div className={styles.right}>
-                        <span className={styles.label}>ABOUT ME</span>
-                        <h2 className={styles.title}>DevOps Engineer & Cloud Architect</h2>
-                        <p className={styles.description}>
-                            With over 15 years of infrastructure experience and 8+ years specializing in
-                            DevOps and cloud engineering, I help organizations build scalable, reliable,
-                            and automated infrastructure solutions.
-                        </p>
-
-                        <div className={styles.highlights}>
-                            <div className={styles.highlight}>
-                                <span className={styles.highlightIcon}>🏗️</span>
-                                <div>
-                                    <strong>Cloud Architecture</strong>
-                                    <span>Designing resilient, multi-region cloud-native ecosystems</span>
-                                </div>
-                            </div>
-                            <div className={styles.highlight}>
-                                <span className={styles.highlightIcon}>🎯</span>
-                                <div>
-                                    <strong>Infrastructure Automation</strong>
-                                    <span>Terraform, Ansible, Pulumi – Automation for everything cloud</span>
-                                </div>
-                            </div>
-                            <div className={styles.highlight}>
-                                <span className={styles.highlightIcon}>☸️</span>
-                                <div>
-                                    <strong>Container Orchestration</strong>
-                                    <span>Kubernetes, Docker, Helm – Deploy anywhere at scale</span>
-                                </div>
-                            </div>
-                            <div className={styles.highlight}>
-                                <span className={styles.highlightIcon}>🔄</span>
-                                <div>
-                                    <strong>CI/CD & GitOps</strong>
-                                    <span>ArgoCD, GitLab CI, GitHub Actions – Ship with confidence</span>
-                                </div>
-                            </div>
-                            <div className={styles.highlight}>
-                                <span className={styles.highlightIcon}>📊</span>
-                                <div>
-                                    <strong>Observability & Monitoring</strong>
-                                    <span>Prometheus, Grafana, ELK – Deep visibility and proactive alerting</span>
-                                </div>
-                            </div>
-                        </div>
+                    <div className={styles.expertise}>
+                        <h3>Technical focus</h3>
+                        <div className={styles.grid}>{expertise.map(item => <article className={styles.card} key={item.title}><span aria-hidden="true" className={styles.icon}>{item.icon}</span><div><h4>{item.title}</h4><p>{item.detail}</p></div></article>)}</div>
+                        <div className={styles.links}><a href="#services">Explore services <span aria-hidden="true">→</span></a><a href="#projects">See project case studies <span aria-hidden="true">→</span></a></div>
                     </div>
                 </div>
             </div>

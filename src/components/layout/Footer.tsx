@@ -1,4 +1,4 @@
-import Link from 'next/link'
+/* eslint-disable @next/next/no-html-link-for-pages -- Native fragment navigation updates CSS :target on the static export. */
 import styles from './Footer.module.css'
 
 export function Footer() {
@@ -7,22 +7,22 @@ export function Footer() {
             <div className={styles.container}>
                 <div className={styles.main}>
                     <div className={styles.brand}>
-                        <Link href="/" className={styles.logo}>
+                        <a href="/" className={styles.logo}>
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#910a08" strokeWidth="2.5">
                                 <polyline points="16 18 22 12 16 6" />
                                 <polyline points="8 6 2 12 8 18" />
                             </svg>
                             <span>ramandhanu.cloud</span>
-                        </Link>
+                        </a>
                         <p className={styles.copyright}>© 2026 ramandhanu.cloud</p>
                     </div>
 
                     <div className={styles.links}>
-                        <Link href="/#about">About</Link>
-                        <Link href="/#services">Services</Link>
-                        <Link href="/#skills">Skills</Link>
-                        <Link href="/#projects">Projects</Link>
-                        <Link href="/#contact">Contact</Link>
+                        <a href="/#about">About</a>
+                        <a href="/#services">Services</a>
+                        <a href="/#skills">Skills</a>
+                        <a href="/#projects">Projects</a>
+                        <a href="/#contact">Contact</a>
                     </div>
 
                     <div className={styles.social}>

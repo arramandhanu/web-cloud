@@ -183,3 +183,13 @@
         grid-template-columns: 1fr;
     }
 }
+/* Keep the existing form usable on the smallest viewports. */
+@media (max-width: 768px) {
+    .content, .row { grid-template-columns: minmax(0, 1fr); }
+    .form, .field, .field input, .field textarea { min-width: 0; }
+    .field input, .field textarea { width: 100%; }
+}
+@media (max-width: 420px) {
+    .container { padding-inline: 16px; }
+    .form { padding: 18px; }
+}

@@ -94,3 +94,8 @@ body::before {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent);
 }
+:root { --header-height: 72px; }
+:focus-visible { outline: 2px solid #fb8585; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
